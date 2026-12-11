@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <link rel="icon" type="image/svg+xml" href="/skooler-demo/favicon.svg"/>
+    <link rel="apple-touch-icon" href="/skooler-demo/brand/icons/apple-touch-icon.png"/>
+    <link rel="manifest" href="/skooler-demo/brand/icons/site.webmanifest"/>
+    <link rel="preload" href="/skooler-demo/fonts/fredoka-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin/>
+    <link rel="preload" href="/skooler-demo/fonts/nunito-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin/>
+    <meta name="theme-color" content="#1199EC"/>
+    <meta name="description" content="Skooler brings teaching, learning and school operations together."/>
+    <title>Skooler</title>
+    <style>
+      /* This shell can paint before the application bundle is ready. */
+      .page-loader {
+        display: grid;
+        place-items: center;
+        min-height: 240px;
+        color: var(--sk-ink, #153658);
+        font: 700 14px/1.35 var(--sk-font-body, system-ui), sans-serif;
+      }
+      .page-loader--startup {
+        position: fixed;
+        inset: 0;
+        z-index: 200;
+        min-height: 0;
+        background: var(--sk-surface, #f2f6fa);
+      }
+      body:has(#page-startup) #root .page-loader { display: none; }
+      .page-loader-content {
+        display: grid;
+        justify-items: center;
+        gap: 12px;
+        visibility: hidden;
+        /* Keep the visibility delay when the theme disables motion. */
+        animation: reveal-page-loader 1ms 140ms forwards !important;
+      }
+      .page-loader-art {
+        --mascot-height: 84px;
+        display: grid;
+        place-items: center;
+        width: 108px;
+        height: 104px;
+        border-radius: 48% 52% 45% 55%;
+        background: var(--sk-mascot-backdrop, #ffebd7);
+      }
+      .page-loader-art img { display: block; width: auto; height: var(--mascot-height); }
+      .page-loader-dots { display: flex; gap: 5px; color: var(--sk-navy, #0e539f); }
+      .page-loader-dots i {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: currentColor;
+        opacity: .5;
+      }
+      @keyframes reveal-page-loader { to { visibility: visible; } }
+      @media (prefers-reduced-motion: no-preference) {
+        .page-loader-dots i { animation: page-loader-pulse 900ms ease-in-out infinite alternate; }
+        .page-loader-dots i:nth-child(2) { animation-delay: 120ms; }
+        .page-loader-dots i:nth-child(3) { animation-delay: 240ms; }
+      }
+      @keyframes page-loader-pulse {
+        from { opacity: .35; transform: translateY(0); }
+        to { opacity: 1; transform: translateY(-3px); }
+      }
+    </style>
+    <noscript><style>.page-loader--startup { display: none; }</style></noscript>
+    <script type="module" crossorigin src="/skooler-demo/assets/index-i4EslkGk.js"></script>
+    <link rel="modulepreload" crossorigin href="/skooler-demo/assets/framework-BoUKjmEk.js">
+    <link rel="modulepreload" crossorigin href="/skooler-demo/assets/icons-C6siJMZP.js">
+    <link rel="stylesheet" crossorigin href="/skooler-demo/assets/index-CUNRnT3P.css">
+  </head>
+  <body>
+    <div id="page-startup" class="page-loader page-loader--startup" role="status">
+      <div class="page-loader-content">
+        <div class="page-loader-art">
+          <img src="/skooler-demo/brand/mascot/skooler-guide.webp" width="454" height="522" alt="" fetchpriority="low"/>
+        </div>
+        <span>Opening Skooler…</span>
+        <span class="page-loader-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+      </div>
+    </div>
+    <div id="root"></div>
+    <noscript>Enable JavaScript to open Skooler.</noscript>
+  </body>
+</html>
