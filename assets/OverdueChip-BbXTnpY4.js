@@ -1,0 +1,1 @@
+import{j as s,R as t}from"./index-mHWDH7ge.js";function a({days:e,tone:r="red"}){return e?s.jsxs(t,{className:"overdue-chip",tone:r,children:["Overdue · ",e," ",e===1?"day":"days"," late"]}):null}export{a as O};
